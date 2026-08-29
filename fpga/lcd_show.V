@@ -123,7 +123,7 @@ begin
 end
 
 
-//³õÊ¼stateÏà¹Ø
+//åˆå§‹stateç›¸å…³
 always@(posedge lcd_clk)
 begin
 	if(lcd_ret_flg)
@@ -140,7 +140,7 @@ end
 
 reg [7:0]lcd_pwm_cnt;
 reg lcd_pwm;
-//·ÖÆµÌá¹©LCD PWMÊ±ÖÓ
+//åˆ†é¢‘æä¾›LCD PWMæ—¶é’Ÿ
 always@(posedge lcd_clk)
 begin
 	if(lcd_ret_flg)
@@ -161,7 +161,7 @@ begin
 	end
 end
 
-//×´Ì¬»ú×ªÒÆ
+//çŠ¶æ€æœºè½¬ç§»
 always@(negedge lcd_clk)
 begin
 	case(current_state)
@@ -230,7 +230,7 @@ end
 reg [13:0]get_ram_add;
 reg [13:0]end_show_add;
 wire  get_ram_data;
-//×´Ì¬»úÊä³ö
+//çŠ¶æ€æœºè¾“å‡º
 
 reg [11:0]para_ram_add;
 
@@ -317,7 +317,7 @@ end
 
 
 
-/*²Ëµ¥ÏÔÊ¾À²~*/
+/*èœå•æ˜¾ç¤ºå•¦~*/
 task show_task;
 begin
 	if((v_state_cnt >=v_back_time)&&(v_state_cnt <v_active_time))begin
@@ -364,12 +364,12 @@ begin
 end
 endtask
 
-/*ÏÔÊ¾²¨ĞÎÀ²*/
+/*æ˜¾ç¤ºæ³¢å½¢å•¦*/
 `define para_ram (v_state_cnt<(v_back_time+97))&&(v_state_cnt>(v_back_time+32))&&(h_state_cnt<58)&&(h_state_cnt>1)
 `define show_para para_ram_data
 task show_data; begin
 	lcd_de <=1;
-	if((`para_ram)&&(`show_para)) begin  //ÏÔÊ¾¸÷ÖÖ²ÎÊı
+	if((`para_ram)&&(`show_para)) begin  //æ˜¾ç¤ºå„ç§å‚æ•°
 		lcd_r[7] <=1;
 		lcd_g[7] <=0;
 		lcd_b[7] <=1;

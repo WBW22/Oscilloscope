@@ -31,7 +31,7 @@
 */
 
 //#include <includes.h>
-#include  "ucos_ii.h"  		//uC/OS-IIÏµÍ³º¯ÊýÍ·ÎÄ¼þ
+#include  "ucos_ii.h"  		//uC/OS-IIç³»ç»Ÿå‡½æ•°å¤´æ–‡ä»¶
 
 
 /*

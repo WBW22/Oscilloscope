@@ -17,14 +17,14 @@ module top(
 	DDS_CLK,
 	
 
-	cpu_r_data,   //CPU¶ÁÈ¡RAMÊı¾İ
-	cpu_r_add,  //CPU¶ÁÈ¡RAMµØÖ·
-	cpu_r_start,  //CPU¶ÁÈ¡ÆğÊ¼ĞÅºÅ
+	cpu_r_data,   //CPUè¯»å–RAMæ•°æ®
+	cpu_r_add,  //CPUè¯»å–RAMåœ°å€
+	cpu_r_start,  //CPUè¯»å–èµ·å§‹ä¿¡å·
 	
-	SIGNAL_CLK, //Êä³ö¸ø²É¼¯Ê±ÖÓ
-	SIGNAL,     //signalĞÅºÅ
+	SIGNAL_CLK, //è¾“å‡ºç»™é‡‡é›†æ—¶é’Ÿ
+	SIGNAL,     //signalä¿¡å·
 	
-	CPU_W_DIV  //ÊäÈë·ÖÆµÖµ
+	CPU_W_DIV  //è¾“å…¥åˆ†é¢‘å€¼
  );
 				 
 input clk,rst,oe,wr,cpu_r_start;

@@ -1,19 +1,19 @@
 #include <app.h>
-#include  "ucos_ii.h"  		//uC/OS-IIÏµÍ³º¯ÊıÍ·ÎÄ¼ş
-#include  "sysinit.h"          //ÏµÍ³ÅäÖÃ
+#include  "ucos_ii.h"  		//uC/OS-IIç³»ç»Ÿå‡½æ•°å¤´æ–‡ä»¶
+#include  "sysinit.h"          //ç³»ç»Ÿé…ç½®
 
 
-#include "task_header.h" //ÈÎÎñÏà¹Øºê ½á¹¹Ìå
-#include "fpga_data.h"   //ÓëFPGAÍ¨ĞÅ²¿·Ö
-#include "bsp.h"       //ARMÇı¶¯
+#include "task_header.h" //ä»»åŠ¡ç›¸å…³å® ç»“æ„ä½“
+#include "fpga_data.h"   //ä¸FPGAé€šä¿¡éƒ¨åˆ†
+#include "bsp.h"       //ARMé©±åŠ¨
 
 
-#include "character.h"   //×ÖÄ£
-#include "dds_data.h"   //ddsÊı¾İ
+#include "character.h"   //å­—æ¨¡
+#include "dds_data.h"   //ddsæ•°æ®
 
-#include "mcu_math.h"    //ÊıÑ§Ëã·¨²¿·Ö
+#include "mcu_math.h"    //æ•°å­¦ç®—æ³•éƒ¨åˆ†
 //#include "arm_math.h" 
-/********ÁÙÊ±¶¨Òå±äÁ¿******************/
+/********ä¸´æ—¶å®šä¹‰å˜é‡******************/
 uint8 led_2 =0;
 uint8 cc[4];
 uint16 debug,debug1,debug2,debug3;
@@ -26,27 +26,27 @@ void system_init_task(void *pdata)
 
     pdata = pdata;
     
-#if OS_CRITICAL_METHOD == 3   //¹ØÖĞ¶ÏµÄ·½·¨Îª3
+#if OS_CRITICAL_METHOD == 3   //å…³ä¸­æ–­çš„æ–¹æ³•ä¸º3
     OS_CPU_SR cpu_sr;
 #endif
     
     OS_ENTER_CRITICAL();
-    OS_CPU_SysTickInit(CPU_frequency/1000); //³õÊ¼»¯OS½ÚÅÄÎŞ±ÈÖØÒª
+    OS_CPU_SysTickInit(CPU_frequency/1000); //åˆå§‹åŒ–OSèŠ‚æ‹æ— æ¯”é‡è¦
     
-    port_init();          //ÉèÖÃËùÓĞIOÎªµÍµçÆ½&&Êä³ö
+    port_init();          //è®¾ç½®æ‰€æœ‰IOä¸ºä½ç”µå¹³&&è¾“å‡º
     
     //UART4_Init(115200);
     init_LED();
-    key_init();         //½«ËÄ¸öIOÅä±¸³ÉÖĞ¶Ï
-    lcd_data_init();     //lcd Êı¾İ´«Êä
-    PIT0_Init(CPU_frequency/20);     //pit¶¨Ê±ÖĞ¶Ï£¬VGAË¢ÆÁËÙÂÊÔ¼Îª63´Î/Ãë
+    key_init();         //å°†å››ä¸ªIOé…å¤‡æˆä¸­æ–­
+    lcd_data_init();     //lcd æ•°æ®ä¼ è¾“
+    PIT0_Init(CPU_frequency/20);     //pitå®šæ—¶ä¸­æ–­ï¼ŒVGAåˆ·å±é€Ÿç‡çº¦ä¸º63æ¬¡/ç§’
     //PIT0_Init(5000000); 
     
-    //³õÊ¼»¯ËÄ¸öµçÎ»Æ÷AD
+    //åˆå§‹åŒ–å››ä¸ªç”µä½å™¨AD
     AD_init();
     
     OS_EXIT_CRITICAL();
-    //¼ÆËãsinÏà¹Ø²ÎÊı
+    //è®¡ç®—sinç›¸å…³å‚æ•°
     
     
     read_data_init();
@@ -56,7 +56,7 @@ void system_init_task(void *pdata)
     LED3(0);
     LED4(0);
     
-    //×´Ì¬
+    //çŠ¶æ€
     trigger.state =0;
     kalman.state = 0;
     fft_wave.state =0;
@@ -64,7 +64,7 @@ void system_init_task(void *pdata)
     dds.state = 0;
     trigger_lock.state =0;
     
-    //Ä¬ÈÏÖµ
+    //é»˜è®¤å€¼
     trigger.value =0;
     kalman.value = 0;
     fft_wave.value =0;
@@ -72,7 +72,7 @@ void system_init_task(void *pdata)
     dds.value = 0;
     trigger_lock.value =0;
     
-    //¹â±ê
+    //å…‰æ ‡
     trigger.cursor =0;
     kalman.cursor = 0;
     fft_wave.cursor =0;
@@ -80,7 +80,7 @@ void system_init_task(void *pdata)
     dds.cursor = 0;
     trigger_lock.cursor =0;
     
-    //Ë«ÏòÑ­»·Á´
+    //åŒå‘å¾ªç¯é“¾
     fft_wave.next_menu = &trigger;
     trigger.last_menu = &fft_wave;
     fft_wave.value_num = 2;
@@ -88,7 +88,7 @@ void system_init_task(void *pdata)
     
     trigger.next_menu =  &kalman;
     kalman.last_menu = &trigger;
-    trigger.value_num = 3;//ÉÏÉı ÏÂ½µ Ë«Ïò
+    trigger.value_num = 3;//ä¸Šå‡ ä¸‹é™ åŒå‘
     trigger.menu_num =2;
     
     kalman.next_menu = &freq_selc;
@@ -98,17 +98,17 @@ void system_init_task(void *pdata)
     
     freq_selc.next_menu = &trigger_lock;
     trigger_lock.last_menu = &freq_selc;
-    freq_selc.value_num = 3;//¿ªÆô£¬¹Ø±Õ£¬È·ÈÏÊäÈë
+    freq_selc.value_num = 3;//å¼€å¯ï¼Œå…³é—­ï¼Œç¡®è®¤è¾“å…¥
     freq_selc.menu_num =4;
     
     trigger_lock.next_menu = &dds;
     dds.last_menu = &trigger_lock;
-    trigger_lock.value_num = 2;//Ëø¶¨£¬½âËø
+    trigger_lock.value_num = 2;//é”å®šï¼Œè§£é”
     trigger_lock.menu_num =5;
     
     dds.next_menu = &fft_wave;
     fft_wave.last_menu = &dds;
-    dds.value_num = 4;//·½²¨£¬ÕıÏÒ£¬ºÏ³É²¨£¨ÂË²¨ÑİÊ¾£©£¬¸ÉÈÅ²¨£¨¿¨¶ûÂüÑİÊ¾£©
+    dds.value_num = 4;//æ–¹æ³¢ï¼Œæ­£å¼¦ï¼Œåˆæˆæ³¢ï¼ˆæ»¤æ³¢æ¼”ç¤ºï¼‰ï¼Œå¹²æ‰°æ³¢ï¼ˆå¡å°”æ›¼æ¼”ç¤ºï¼‰
     dds.menu_num =6;
     
     
@@ -116,27 +116,27 @@ void system_init_task(void *pdata)
     menu_head = &fft_wave;
   
     
-    //keyÊÂ¼ş±êÖ¾
+    //keyäº‹ä»¶æ ‡å¿—
     KeyFlag = OSFlagCreate(0,&err);
     
     Menu = OSFlagCreate(0,&err);
     
     Data_Process = OSFlagCreate(0,&err);
-    //menuĞÅºÅÁ¿£¬±£»¤È«¾Ö±äÁ¿
+    //menuä¿¡å·é‡ï¼Œä¿æŠ¤å…¨å±€å˜é‡
     MenuSem = OSSemCreate(1);
     FirParamSem = OSSemCreate(1);
-    //ÕâÀï»»³É»¥³âĞÅºÅÁ¿£¬±ÜÃâÓÅÏÈ¼¶·´×ª±ê¼ÇÒ»ÏÂ¡£
+    //è¿™é‡Œæ¢æˆäº’æ–¥ä¿¡å·é‡ï¼Œé¿å…ä¼˜å…ˆçº§åè½¬æ ‡è®°ä¸€ä¸‹ã€‚
     //LCDdataSem = OSSemCreate(1);
     LCDdataSem = OSMutexCreate(Mutex_prio,&err);
     
-    //·¢ËÍ²ÎÊıµÄÓÊÏä
+    //å‘é€å‚æ•°çš„é‚®ç®±
     ParaMbox = OSMboxCreate((void*)0);
     FirMbox = OSMboxCreate((void*)0);    
     
     OSFlagPost(Menu,(OS_FLAGS)0x01,OS_FLAG_SET,NULL);
    
     
-    /*ÁÙÊ±²âÊÔaddÓëclkĞÅºÅÊÇ·ñÄÜÓÃ*/
+    /*ä¸´æ—¶æµ‹è¯•addä¸clkä¿¡å·æ˜¯å¦èƒ½ç”¨*/
     OSTimeDly(5);
     OSTaskDel(Init_task_prio);
 }
@@ -146,10 +146,10 @@ void key_task(void *pdata)
     
     while(1)
     {
-                                            //µÈ´ıÖÃ1           
+                                            //ç­‰å¾…ç½®1           
         OSFlagPend(KeyFlag,(OS_FLAGS)0x0f,OS_FLAG_WAIT_SET_OR,0,&err);
         OSTimeDly(40);
-        if(!((GPIOD_PDIR>>8)&0x01))    //È·ÈÏ¼ü
+        if(!((GPIOD_PDIR>>8)&0x01))    //ç¡®è®¤é”®
         {
             led_2 = !led_2;
             while(!((GPIOD_PDIR>>8)&0x01))
@@ -161,7 +161,7 @@ void key_task(void *pdata)
             OSFlagPost(Menu,(OS_FLAGS)0x01,OS_FLAG_SET,NULL);
             OSFlagPost(FirFlag,(OS_FLAGS)0x01,OS_FLAG_SET,NULL);
         }
-        else if(!((GPIOD_PDIR>>10)&0x01))  //ÍË³ö¼ü
+        else if(!((GPIOD_PDIR>>10)&0x01))  //é€€å‡ºé”®
         {
             led_2 = !led_2;
             while(!((GPIOD_PDIR>>10)&0x01))
@@ -172,7 +172,7 @@ void key_task(void *pdata)
             OSFlagPost(KeyFlag,(OS_FLAGS)0x02,OS_FLAG_CLR,NULL);
             OSFlagPost(Menu,(OS_FLAGS)0x02,OS_FLAG_SET,NULL);
         }
-        else if(!((GPIOD_PDIR>>12)&0x01))    //×ó
+        else if(!((GPIOD_PDIR>>12)&0x01))    //å·¦
         {
             led_2 = !led_2;
             while(!((GPIOD_PDIR>>12)&0x01))
@@ -183,7 +183,7 @@ void key_task(void *pdata)
             OSFlagPost(KeyFlag,(OS_FLAGS)0x04,OS_FLAG_CLR,NULL);
             OSFlagPost(Menu,(OS_FLAGS)0x04,OS_FLAG_SET,NULL);
         }
-        else if(!((GPIOD_PDIR>>14)&0x01))   //ÓÒ
+        else if(!((GPIOD_PDIR>>14)&0x01))   //å³
         {
             led_2 = !led_2;
             while(!((GPIOD_PDIR>>14)&0x01))
@@ -195,7 +195,7 @@ void key_task(void *pdata)
             OSFlagPost(Menu,(OS_FLAGS)0x08,OS_FLAG_SET,NULL);
         }
         else
-            OSFlagPost(KeyFlag,(OS_FLAGS)0x0f,OS_FLAG_CLR,NULL);//Çå°´¼üÊı¾İ
+            OSFlagPost(KeyFlag,(OS_FLAGS)0x0f,OS_FLAG_CLR,NULL);//æ¸…æŒ‰é”®æ•°æ®
         
     }
     
@@ -224,7 +224,7 @@ void menu_task(void * pdata)
 
     //uint8 data;
     
-#if OS_CRITICAL_METHOD == 3   //¹ØÖĞ¶ÏµÄ·½·¨Îª3
+#if OS_CRITICAL_METHOD == 3   //å…³ä¸­æ–­çš„æ–¹æ³•ä¸º3
     OS_CPU_SR cpu_sr;
 #endif
     
@@ -233,7 +233,7 @@ void menu_task(void * pdata)
 
     while(1)
     {
-        OSFlagPend(Menu,(OS_FLAGS)0x0f,OS_FLAG_WAIT_SET_OR+OS_FLAG_CONSUME,0,&err); //ËùÓĞ°´¼ü½Ô´¥·¢¸ÃÊÂ¼ş
+        OSFlagPend(Menu,(OS_FLAGS)0x0f,OS_FLAG_WAIT_SET_OR+OS_FLAG_CONSUME,0,&err); //æ‰€æœ‰æŒ‰é”®çš†è§¦å‘è¯¥äº‹ä»¶
 
         //OSSemPend(LCDdataSem,0,&err);
         OSMutexPend(LCDdataSem,0,&err);
@@ -250,7 +250,7 @@ void menu_task(void * pdata)
 
 void data_process_task(void * pdata)
 {
-#if OS_CRITICAL_METHOD == 3   //¹ØÖĞ¶ÏµÄ·½·¨Îª3
+#if OS_CRITICAL_METHOD == 3   //å…³ä¸­æ–­çš„æ–¹æ³•ä¸º3
     OS_CPU_SR cpu_sr;
 #endif
     
@@ -276,18 +276,18 @@ void data_process_task(void * pdata)
     {   
         OSFlagPend(Data_Process,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND+OS_FLAG_CONSUME,0,&err);
         //cc = arm_sin_f32(1.6);
-        if(!trigger_lock.value)  //Èç¹û´¥·¢
+        if(!trigger_lock.value)  //å¦‚æœè§¦å‘
         {
-            //»ñÈ¡ADĞÅºÅ£¬·ÖÆµ
+            //è·å–ADä¿¡å·ï¼Œåˆ†é¢‘
             Para[0] = ADC_Getdata(sample_ctrl);
             Para[0] = sample_algorithms(Para[0]);
             debug2 = Para[0];
             
-            Set_fre_div(Para[0]);//1Îª2·ÖÆµ£¬2ÎªËÄ·ÖÆµ¡­¡­
-            //¿ªÊ¼²É¼¯
+            Set_fre_div(Para[0]);//1ä¸º2åˆ†é¢‘ï¼Œ2ä¸ºå››åˆ†é¢‘â€¦â€¦
+            //å¼€å§‹é‡‡é›†
             read_start(1);
             
-            //Ñ°ÕÒ´¥·¢Ô´
+            //å¯»æ‰¾è§¦å‘æº
             trigger_add = trigger_seek();
         }
         else
@@ -307,10 +307,10 @@ void data_process_task(void * pdata)
         OSMboxPost(ParaMbox,&Para[0]);
         //phase_para = 0;
         //debug = phase_para;
-		//·¢ËÍÏûÏ¢
+		//å‘é€æ¶ˆæ¯
         add = trigger_add+Para[2]*Para[1];
         
-        //¶ÁÈ¡¸ü¶àÊı¾İÒÔÍê³ÉFIRÂË²¨
+        //è¯»å–æ›´å¤šæ•°æ®ä»¥å®ŒæˆFIRæ»¤æ³¢
         if(freq_selc.value)
             ReadLength = (LcdLength+FirLength-1);
         else
@@ -367,11 +367,11 @@ void data_process_task(void * pdata)
             //cc[2] = fft_out[2];
             //cc[3] = fft_out[3];
             OSMutexPend(LCDdataSem,0,&err);
-            //ÃüÁîÇĞ»»
+            //å‘½ä»¤åˆ‡æ¢
             data = (menu_p->state)?(0x80+clr_data_cnt):clr_data_cnt;
             write_command(data);
         
-            //Ğ´²¨ĞÎÊı¾İ
+            //å†™æ³¢å½¢æ•°æ®
             data = (menu_p->state)?(0x80+write_data_command):write_data_command;
             write_command(data);
             
@@ -387,11 +387,11 @@ void data_process_task(void * pdata)
         else
         {
             OSMutexPend(LCDdataSem,0,&err);
-            //ÃüÁîÇĞ»»
+            //å‘½ä»¤åˆ‡æ¢
             data = (menu_p->state)?(0x80+clr_data_cnt):clr_data_cnt;
             write_command(data);
         
-            //Ğ´²¨ĞÎÊı¾İ
+            //å†™æ³¢å½¢æ•°æ®
             data = (menu_p->state)?(0x80+write_data_command):write_data_command;
             write_command(data);
             
@@ -413,9 +413,9 @@ void dds_ctrl_task(void *pdata)
     while(1)
     {
         
-        OSFlagPend(Menu,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND+OS_FLAG_CONSUME,0,&err);  //È·ÈÏ¼ü´¥·¢¸ÃÊÂ¼ş
-        //OSFlagPend(Menu,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND,0,&err);  //³¢ÊÔÇå³ı/²»Çå³ı±êÖ¾
-        if((menu_p ==&dds)&&(!menu_p->state)) //ÔÚDDSÑ¡ÏîÏÂ°´ÁËÈ·ÈÏ ²¢ÇÒ×´Ì¬·ÇÏÂÀ­
+        OSFlagPend(Menu,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND+OS_FLAG_CONSUME,0,&err);  //ç¡®è®¤é”®è§¦å‘è¯¥äº‹ä»¶
+        //OSFlagPend(Menu,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND,0,&err);  //å°è¯•æ¸…é™¤/ä¸æ¸…é™¤æ ‡å¿—
+        if((menu_p ==&dds)&&(!menu_p->state)) //åœ¨DDSé€‰é¡¹ä¸‹æŒ‰äº†ç¡®è®¤ å¹¶ä¸”çŠ¶æ€éä¸‹æ‹‰
         {
             OSMutexPend(LCDdataSem,0,&err);
             dds_data(dds.value);
@@ -424,7 +424,7 @@ void dds_ctrl_task(void *pdata)
         else
         {
             //OSFlagPost(Menu,(OS_FLAGS)0x01,OS_FLAG_CLR,NULL);
-            //±êÖ¾²»Çå³ı£¬Áô¸ømenuÊÂ¼şÓÃ¡£
+            //æ ‡å¿—ä¸æ¸…é™¤ï¼Œç•™ç»™menuäº‹ä»¶ç”¨ã€‚
         }
           
     }
@@ -439,10 +439,10 @@ void FirPara_task(void *pdata)
     while(1)
     {
         
-        OSFlagPend(Menu,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND+OS_FLAG_CONSUME,0,&err);  //È·ÈÏ¼ü´¥·¢¸ÃÊÂ¼ş
+        OSFlagPend(Menu,(OS_FLAGS)0x01,OS_FLAG_WAIT_SET_AND+OS_FLAG_CONSUME,0,&err);  //ç¡®è®¤é”®è§¦å‘è¯¥äº‹ä»¶
         
         if((menu_p ==&freq_selc)&&(!menu_p->state))
-        //¼ÆËãfir²ÎÊı
+        //è®¡ç®—firå‚æ•°
         {
             ReceivePara = OSMboxPend(ParaMbox,0,&err);
             if(freq_selc.value==1)
@@ -460,7 +460,7 @@ void FirPara_task(void *pdata)
          OSTimeDly(10);
        
     }
-    //²ÎÊı¼ÆËã ²ÎÊı ²ÉÑùÆµÂÊ ·ÖÆµ DDSÆµÂÊ
+    //å‚æ•°è®¡ç®— å‚æ•° é‡‡æ ·é¢‘ç‡ åˆ†é¢‘ DDSé¢‘ç‡
     //FirPara(uint8 H,uint8 L, uint16 N,float * fir_c,FirLength)
 }
 

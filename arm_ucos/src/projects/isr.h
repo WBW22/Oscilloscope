@@ -4,7 +4,7 @@
 #include  "common_header.h"
 #include "task_header.h"
 
-#if     USOC_EN > 0u    //如果定义了用ucos系统  用ucos的滴答定时器中断服务函数
+#if     USOC_EN > 0u    //濡傛灉瀹氫箟浜嗙敤ucos绯荤粺  鐢╱cos鐨勬淮绛斿畾鏃跺櫒涓柇鏈嶅姟鍑芥暟
 #undef  VECTOR_014
 #undef  VECTOR_015
 #define VECTOR_014    OS_CPU_PendSVHandler
@@ -12,12 +12,12 @@
 #endif  //if     USOC_EN > 0u  
 
 
-#undef  VECTOR_106                        //取消中断号的定义
-#define VECTOR_106    PORTD_IRQHandler    //重新定义硬件上访中断服务函数
+#undef  VECTOR_106                        //鍙栨秷涓柇鍙风殑瀹氫箟
+#define VECTOR_106    PORTD_IRQHandler    //閲嶆柊瀹氫箟纭欢涓婅涓柇鏈嶅姟鍑芥暟
 
-#undef  VECTOR_084                        //取消中断号的定义
-#define VECTOR_084    PIT0_IRQHandler    //重新定义硬件上访中断服务函数
+#undef  VECTOR_084                        //鍙栨秷涓柇鍙风殑瀹氫箟
+#define VECTOR_084    PIT0_IRQHandler    //閲嶆柊瀹氫箟纭欢涓婅涓柇鏈嶅姟鍑芥暟
 
-void PORTD_IRQHandler(void);           //PORTD中断服务函数
+void PORTD_IRQHandler(void);           //PORTD涓柇鏈嶅姟鍑芥暟
 void PIT0_IRQHandler(void);
 #endif  

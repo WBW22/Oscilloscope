@@ -6,16 +6,16 @@
 
 
 
-/***************** ucos ×¨ÓÃ *****************/
+/***************** ucos ä¸“ç”¨ *****************/
 #define USOC_EN 1u
-#include  "ucos_ii.h"               //uC/OS-IIÏµÍ³º¯ÊýÍ·ÎÄ¼þ
+#include  "ucos_ii.h"               //uC/OS-IIç³»ç»Ÿå‡½æ•°å¤´æ–‡ä»¶
 
-#include  "app.h"           //ÓÃ»§ÈÎÎñº¯Êý
+#include  "app.h"           //ç”¨æˆ·ä»»åŠ¡å‡½æ•°
 
 
-#define EnableInterrupts asm(" CPSIE i");  //¿ª×ÜÖÐ¶Ï
+#define EnableInterrupts asm(" CPSIE i");  //å¼€æ€»ä¸­æ–­
 
-#define DisableInterrupts asm(" CPSID i");  //¹Ø×ÜÖÐ¶Ï
+#define DisableInterrupts asm(" CPSID i");  //å…³æ€»ä¸­æ–­
 
 #define CPU_frequency   100000000
 

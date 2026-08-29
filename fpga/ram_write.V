@@ -28,17 +28,17 @@ reg [7:0] show_data_ram[479:0];
 
 assign wr_clk = wr2;
 
-//command[7]  1:ÏÔÊ¾ÏÂÀ­  0£º²»ÏÔÊ¾ÏÂÀ­
-//command[6]  1:ÏÔÊ¾ÆµÆ×Ñ¡Ôñ 0£º²»ÏÔÊ¾Ñ¡Ôñ
-parameter clr_menu_cnt = 8'd0; //Çå³ıÏÔÊ¾RAM¼ÆÊı
-parameter menu_ram = 8'd2; //²Ëµ¥RAM	Çø
+//command[7]  1:æ˜¾ç¤ºä¸‹æ‹‰  0ï¼šä¸æ˜¾ç¤ºä¸‹æ‹‰
+//command[6]  1:æ˜¾ç¤ºé¢‘è°±é€‰æ‹© 0ï¼šä¸æ˜¾ç¤ºé€‰æ‹©
+parameter clr_menu_cnt = 8'd0; //æ¸…é™¤æ˜¾ç¤ºRAMè®¡æ•°
+parameter menu_ram = 8'd2; //èœå•RAM	åŒº
 parameter dds_ram = 8'd3;
 parameter show_data_command = 8'd1;
-parameter clr_data_cnt = 8'd4; //Çå³ı²¨ĞÎÊı¾İ¼ÆÊı
-parameter clr_dds_add = 8'd5; //Çå³ıddsÊı¾İ¼ÆÊı
+parameter clr_data_cnt = 8'd4; //æ¸…é™¤æ³¢å½¢æ•°æ®è®¡æ•°
+parameter clr_dds_add = 8'd5; //æ¸…é™¤ddsæ•°æ®è®¡æ•°
 
 parameter clr_para_add = 8'd6;  
-parameter para_ram =8'd7;    //²ÉÑùÆµÂÊ£¬É¨ÃèÊ±¼ä ÏàÎ»µÈ²ÎÊı
+parameter para_ram =8'd7;    //é‡‡æ ·é¢‘ç‡ï¼Œæ‰«ææ—¶é—´ ç›¸ä½ç­‰å‚æ•°
 
 parameter para_fir_h = 8'd8;
 parameter para_fir_l = 8'd9;
@@ -50,7 +50,7 @@ always@(posedge wr)
 begin
 	case(Ram_command[6:0])
 		clr_menu_cnt: begin
-			add_a <= 10'd0-1'b1;  //ÒòÎª´òÅÄÁË£¬ËùÒÔadd±ØĞëÕâÑù
+			add_a <= 10'd0-1'b1;  //å› ä¸ºæ‰“æ‹äº†ï¼Œæ‰€ä»¥addå¿…é¡»è¿™æ ·
 		end
 		clr_data_cnt: begin
 			show_data_ram_cnt <=9'd0;

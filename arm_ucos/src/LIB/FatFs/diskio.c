@@ -230,7 +230,7 @@ static int rcvr_datablock (
 /* Read Sector(s)                                                        */
 /*-----------------------------------------------------------------------*/
 
-DRESULT disk_read (  //¶Á´ÅÅÌÉÈÇø
+DRESULT disk_read (  //è¯»ç£ç›˜æ‰‡åŒº
     uint8  drv,			/* Physical drive nmuber (0) */
     uint8  *buff,		/* Pointer to the data buffer to store read data */
     uint32 sector,		/* Start sector number (LBA) */
@@ -246,7 +246,7 @@ DRESULT disk_read (  //¶Á´ÅÅÌÉÈÇø
     /* Check parameters */
     if ((NULL == buff))
     {
-        return RES_PARERR;//²ÎÊýÎÞÐ§
+        return RES_PARERR;//å‚æ•°æ— æ•ˆ
     }
 
     if (!sdcard_ptr->SDHC)
@@ -273,7 +273,7 @@ DRESULT disk_read (  //¶Á´ÅÅÌÉÈÇø
     else
     {
         /* Multiple block read */
-        // Não sei se ?17 ou 18 no ESDHC
+        // NÃ£o sei se ?17 ou 18 no ESDHC
         command.COMMAND = ESDHC_CMD18;
         //command.COMMAND = ESDHC_CMD17;
         command.TYPE = ESDHC_TYPE_NORMAL;
@@ -356,7 +356,7 @@ DRESULT disk_write (
     /* Check parameters */
     if ((NULL == buff))
     {
-        return RES_PARERR;		// ²ÎÊýÎÞÐ§
+        return RES_PARERR;		// å‚æ•°æ— æ•ˆ
     }
 
     if (!sdcard_ptr->SDHC)

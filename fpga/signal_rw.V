@@ -16,7 +16,7 @@ output [7:0]mcu_r_data;
 output signal_clk_out;
 
 
-//·ÖÆµ
+//åˆ†é¢‘
 reg [8:0]Fre_div;
 always @(posedge cpu_w_div) begin
 	Fre_div[8:0] <= mcu_r_add[8:0];
@@ -38,7 +38,7 @@ always @(posedge clk or negedge rst) begin
 	end
 end
 wire signal_clk_out;
-//¹¹½¨2µÄn´Î·½·ÖÆµ
+//æž„å»º2çš„næ¬¡æ–¹åˆ†é¢‘
 assign signal_clk_out = (Fre_div)?signal_clk:clk;
 //assign signal_clk_out = clk;
 
@@ -54,7 +54,7 @@ assign mcu_r_start_flag = (!last_mcu_start_state)&mcu_r_start_state;
 
 reg [12:0]RAM1_W_add,RAM2_W_add;
 
-//¹¹½¨ signalÓë RAM1,RAM2,ÐÅºÅÇÐ»»
+//æž„å»º signalä¸Ž RAM1,RAM2,ä¿¡å·åˆ‡æ¢
 wire [7:0]RAM1_W_data,RAM2_W_data;
 
 wire [7:0]RAM1_R_data,RAM2_R_data;
@@ -62,7 +62,7 @@ wire [12:0]RAM1_R_add,RAM2_R_add;
 
 reg ram_switch;
 
-//¹¹½¨mcu data,addÓë RAM1,RAM2,ÐÅºÅÇÐ»»
+//æž„å»ºmcu data,addä¸Ž RAM1,RAM2,ä¿¡å·åˆ‡æ¢
 assign RAM1_R_add = ram_switch? mcu_r_add:13'h0;      //mcu_add :0
 assign RAM2_R_add = ram_switch? 13'h0:mcu_r_add;      //mcu_add :0
 assign mcu_r_data = ram_switch? RAM1_R_data:RAM2_R_data;//RAM1DATA:RAM2DATA
@@ -79,7 +79,7 @@ wire RAM1_w_clk,RAM2_w_clk;
 assign RAM1_w_clk = ram_switch? 1'd0:(!signal_clk_out);  //!signal_clk_out:0
 assign RAM2_w_clk = ram_switch? (!signal_clk_out):1'd0;  //!signal_clk_out:0
 
-//µ÷RAM°¡
+//è°ƒRAMå•Š
 signal_ram RAM1(
   .clka(RAM1_w_clk),
   .wea(wea),
@@ -112,7 +112,7 @@ always @(negedge signal_clk_out or negedge rst) begin
 		ram_switch<=0;
 	end
 	else if (state ==idle) begin
-		if(mcu_r_start_flag&(!ram_switch))//¼ì²âÆðÊ¼±êÖ¾ºÍswitch,RAM1,2,
+		if(mcu_r_start_flag&(!ram_switch))//æ£€æµ‹èµ·å§‹æ ‡å¿—å’Œswitch,RAM1,2,
 			state <= RAM1_W;
 		else if(mcu_r_start_flag&ram_switch)
 			state <= RAM2_W;
@@ -120,7 +120,7 @@ always @(negedge signal_clk_out or negedge rst) begin
 		end
 	end
 	else if(state == RAM1_W) begin
-		//·ÂÕæÐèÒª¸Ä£¬
+		//ä»¿çœŸéœ€è¦æ”¹ï¼Œ
 		//if(RAM1_W_add==13'h1f) begin
 		if(RAM1_W_add==13'h1fff) begin
 			state <=idle;
@@ -130,7 +130,7 @@ always @(negedge signal_clk_out or negedge rst) begin
 		end
 	end
 	else if(state == RAM2_W) begin
-		//·ÂÕæÐèÒª¸Ä£¬
+		//ä»¿çœŸéœ€è¦æ”¹ï¼Œ
 		//if(RAM2_W_add==13'h1f) begin
 		if(RAM2_W_add==13'h1fff) begin
 			state <=idle;

@@ -36,7 +36,7 @@ end
 reg [8:0]dds_cnt;
 reg [7:0]dds_out;
 
-//datasheetÏÔÊ¾DAÉÏÉıÑØĞ´ÈëÊı¾İ ÏÂ½µÑØ¸Ä±äÊı¾İ ÒÔ±ÜÃâÑÇÎÈÌ¬
+//datasheetæ˜¾ç¤ºDAä¸Šå‡æ²¿å†™å…¥æ•°æ® ä¸‹é™æ²¿æ”¹å˜æ•°æ® ä»¥é¿å…äºšç¨³æ€
 always @(negedge dds_clk or negedge rst) begin
 	if(!rst) begin
 		dds_cnt <=0;

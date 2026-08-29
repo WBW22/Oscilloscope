@@ -29,24 +29,24 @@ void key_menu(uint8 key_num)
     
     switch(key_num)
     {
-        case 1:        //È·ÈÏ¼ü
+        case 1:        //ç¡®è®¤é”®
             if(menu_p->state)
             {
-                menu_p->state =0; //²»Õ¹¿ª
+                menu_p->state =0; //ä¸å±•å¼€
                 menu_p->value = menu_p->cursor;
                 //menu_p->cursor =0;
             }
             else
             {
-                menu_p->state =1; //Õ¹¿ª
+                menu_p->state =1; //å±•å¼€
                 menu_p->cursor =0;
             }
             break;
-        case 2:         //ÍË³ö¼ü
-            menu_p->state =0; //²»Õ¹¿ª
+        case 2:         //é€€å‡ºé”®
+            menu_p->state =0; //ä¸å±•å¼€
             break;
             
-        case 3:          //×ó
+        case 3:          //å·¦
             if(menu_p->state)
             {
                 if(menu_p->cursor)
@@ -59,7 +59,7 @@ void key_menu(uint8 key_num)
                 menu_p = menu_p->last_menu;
             }
             break;
-        case 4:         //ÓÒ
+        case 4:         //å³
             if(menu_p->state)
             {
                 if(menu_p->cursor ==(menu_p->value_num-1))

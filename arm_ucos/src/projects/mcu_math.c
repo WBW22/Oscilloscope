@@ -45,22 +45,22 @@ void fft(uint8* data,struct complex_num* data_out,uint8 fft_length,uint16 FFT_co
     uint8 tem;
     struct complex_num fft_tem,wn;
 
-    //À×µÂËã·¨
+    //é›·å¾·ç®—æ³•
     for(j=0,i=0;i<FFT_count-1;i++)
     {
-        if(i<j) //Èç¹ûi<j,¼´½øĞĞ±äÖ·
+        if(i<j) //å¦‚æœi<j,å³è¿›è¡Œå˜å€
         {
             tem=data[j];
             data[j]=data[i];
             data[i]=tem;
         }
-        k=FFT_count/2; //ÇójµÄÏÂÒ»¸öµ¹Î»Ğò
-        while(k<=j) //Èç¹ûk<=j,±íÊ¾jµÄ×î¸ßÎ»Îª1
+        k=FFT_count/2; //æ±‚jçš„ä¸‹ä¸€ä¸ªå€’ä½åº
+        while(k<=j) //å¦‚æœk<=j,è¡¨ç¤ºjçš„æœ€é«˜ä½ä¸º1
         {
-            j=j-k; //°Ñ×î¸ßÎ»±ä³É0
-            k=k/2; //k/2£¬±È½Ï´Î¸ßÎ»£¬ÒÀ´ÎÀàÍÆ£¬Öğ¸ö±È½Ï£¬Ö±µ½Ä³¸öÎ»Îª0
+            j=j-k; //æŠŠæœ€é«˜ä½å˜æˆ0
+            k=k/2; //k/2ï¼Œæ¯”è¾ƒæ¬¡é«˜ä½ï¼Œä¾æ¬¡ç±»æ¨ï¼Œé€ä¸ªæ¯”è¾ƒï¼Œç›´åˆ°æŸä¸ªä½ä¸º0
         }
-        j=j+k; //°Ñ0¸ÄÎª1
+        j=j+k; //æŠŠ0æ”¹ä¸º1
     }
 
 
@@ -71,12 +71,12 @@ void fft(uint8* data,struct complex_num* data_out,uint8 fft_length,uint16 FFT_co
     }
 
 
-    for(length=0;length<fft_length;length++)    //¸µÀïÒ¶½×¼¶Êı
+    for(length=0;length<fft_length;length++)    //å‚…é‡Œå¶é˜¶çº§æ•°
     {
-        for(i=0;i<FFT_count;i +=(2<<length))  //Ã¿¼¶µûĞÎÔËËãµÄÆğµã
+        for(i=0;i<FFT_count;i +=(2<<length))  //æ¯çº§è¶å½¢è¿ç®—çš„èµ·ç‚¹
         {
 
-            for(j=0;j<(1<<length);j++) //Ã¿¸öµûĞÎÔËËã
+            for(j=0;j<(1<<length);j++) //æ¯ä¸ªè¶å½¢è¿ç®—
             {
                 point_2 = i+j+(1<<length);
                 point_1 = i+j;
@@ -144,23 +144,23 @@ void FirPara(uint8 H,uint8 L, uint16 N,int32 * fir_c,uint8 len)
 }
 
 
-//³õÊ¼Ğ­·½²î¾ØÕó ¹ı³ÌĞ­·½²î¾ØÕó ÔëÉùĞ­·½²î¾ØÕó ³õÊ¼Ô¤²âÖµ¡£
+//åˆå§‹åæ–¹å·®çŸ©é˜µ è¿‡ç¨‹åæ–¹å·®çŸ©é˜µ å™ªå£°åæ–¹å·®çŸ©é˜µ åˆå§‹é¢„æµ‹å€¼ã€‚
 void KalmanFilter(uint8 * NoiseSig,uint8 InitX,uint8 InitP)
 {
     uint16 i;
     float OptimX[KalmanLength+1],Optimp[KalmanLength+1];
     float PreX,PreP,kg;
-    uint8 Ux=0; //ÎŞ¿ØÖÆÁ¿
+    uint8 Ux=0; //æ— æ§åˆ¶é‡
 
-    //³õÖµ
+    //åˆå€¼
     OptimX[0] = InitX;
     Optimp[0] = InitP;
     //printf("%f,%f\n",OptimX[0],Optimp[0]);
     for(i=0;i<KalmanLength;i++)
     {
-        PreX = OptimX[i]+Ux;         //Ô¤²âÖµ
-        PreP = Optimp[i]+KalmanQ;       //Ô¤²âĞ­·½²î
-        kg = PreP/(PreP+KalmanR);   //¿¨¶ûÂüÔöÒæ
+        PreX = OptimX[i]+Ux;         //é¢„æµ‹å€¼
+        PreP = Optimp[i]+KalmanQ;       //é¢„æµ‹åæ–¹å·®
+        kg = PreP/(PreP+KalmanR);   //å¡å°”æ›¼å¢ç›Š
         //printf("%f\t",kg);
         OptimX[i+1] = PreX+kg*(NoiseSig[i]-PreX);
         //printf("%d\t",NoiseSig[i]);

@@ -46,14 +46,14 @@ const  CPU_CHAR  *os_cpu_c__c = "$Id: $";
 */
 
 #include  <ucos_ii.h>
-//#include  <lib_def.h>  //�����ucos�ٷ��Դ��������׼C���ͷ�ļ�  ���������ﲻ�ã�������Ҫ����������ĺ궨��
+//#include  <lib_def.h>  //这个是ucos官方自带的外设标准C库的头文件  ，我们这里不用，所以需要添加其包含的宏定义
 
 
 //--------------------------------------------------------------------------------------------------------------------------
-//                                                 uclib��һЩ����
-//                                                                                                    ���� by Ұ��Ƕ��ʽ����
+//                                                 uclib的一些定义
+//                                                                                                    —— by 野火嵌入式开发
 
-//<lib_def.h>�����ĺ궨��
+//<lib_def.h>包含的宏定义
 #define  DEF_BIT_FIELD(bit_field, bit_shift)         ((((bit_field) >= DEF_INT_CPU_NBR_BITS) ? (DEF_INT_CPU_U_MAX_VAL)     \
                                                                                              : (DEF_BIT(bit_field) - 1uL)) \
                                                                                                     << (bit_shift))
@@ -74,11 +74,11 @@ const  CPU_CHAR  *os_cpu_c__c = "$Id: $";
 
 
 
-//<lib_def.h>�����ĺ궨����Ҫ�õ�<cpu.h>�������ĺ궨��
+//<lib_def.h>包含的宏定义需要用到<cpu.h>所包含的宏定义
 #define  CPU_CFG_DATA_SIZE              CPU_WORD_SIZE_32        /* Defines CPU data    word size  (in octets).          */
 
 
-//<lib_def.h>�����ĺ궨����Ҫ�õ�<cpu_def.h>�������ĺ궨��
+//<lib_def.h>包含的宏定义需要用到<cpu_def.h>所包含的宏定义
 #define  CPU_WORD_SIZE_32                          4u   /* 32-bit word size (in octets).                                */
 
 

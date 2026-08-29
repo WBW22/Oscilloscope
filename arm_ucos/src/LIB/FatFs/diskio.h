@@ -19,26 +19,26 @@ typedef BYTE	DSTATUS;
 /* Results of Disk Functions */
 typedef enum
 {
-    RES_OK = 0,		/* 0: ³É¹¦ */
-    RES_ERROR,		/* 1: R/W ´íÎó */
-    RES_WRPRT,		/* 2: Ğ´±£»¤ */
-    RES_NOTRDY,		/* 3: Î´¾ÍĞ÷ */
-    RES_PARERR		/* 4: ²ÎÊıÎŞĞ§ */
+    RES_OK = 0,		/* 0: æˆåŠŸ */
+    RES_ERROR,		/* 1: R/W é”™è¯¯ */
+    RES_WRPRT,		/* 2: å†™ä¿æŠ¤ */
+    RES_NOTRDY,		/* 3: æœªå°±ç»ª */
+    RES_PARERR		/* 4: å‚æ•°æ— æ•ˆ */
 } DRESULT;
 
 
 /* Disk Status Bits (DSTATUS) */
-#define STA_NOINIT		0x01	/* ´ÅÅÌÎ´³õÊ¼»¯   */
-#define STA_NODISK		0x02	/* ´ÅÅÌÎ´²åÈë    */
-#define STA_PROTECT		0x04	/* Ğ´±£»¤        */
+#define STA_NOINIT		0x01	/* ç£ç›˜æœªåˆå§‹åŒ–   */
+#define STA_NODISK		0x02	/* ç£ç›˜æœªæ’å…¥    */
+#define STA_PROTECT		0x04	/* å†™ä¿æŠ¤        */
 
 
 /* Generic command (defined for FatFs) */
-#define CTRL_SYNC			0	/* ³åË¢´ÅÅÌ»º³å */
-#define GET_SECTOR_COUNT	1	/* »ñÈ¡´ÅÅÌ´óĞ¡ */
-#define GET_SECTOR_SIZE		2	/* »ñÈ¡ÉÈÇø´óĞ¡ (for multiple sector size (_MAX_SS >= 1024)) */
-#define GET_BLOCK_SIZE		3	/* »ñÈ¡¿é´óĞ¡ (for only f_mkfs()) */
-#define CTRL_ERASE_SECTOR	4	/* Ç¿ÖÆÉ¾³ıÒ»¸öÉÈÇø (for only _USE_ERASE) */
+#define CTRL_SYNC			0	/* å†²åˆ·ç£ç›˜ç¼“å†² */
+#define GET_SECTOR_COUNT	1	/* è·å–ç£ç›˜å¤§å° */
+#define GET_SECTOR_SIZE		2	/* è·å–æ‰‡åŒºå¤§å° (for multiple sector size (_MAX_SS >= 1024)) */
+#define GET_BLOCK_SIZE		3	/* è·å–å—å¤§å° (for only f_mkfs()) */
+#define CTRL_ERASE_SECTOR	4	/* å¼ºåˆ¶åˆ é™¤ä¸€ä¸ªæ‰‡åŒº (for only _USE_ERASE) */
 
 /* Generic command */
 #define CTRL_POWER			5	/* Get/Set power status */
@@ -63,16 +63,16 @@ typedef enum
 
 
 
-/*--------------ÒÆÖ²Ê±ĞèÒª±àĞ´µÄ¼¸¸öµ×²ãº¯Êı--------------*/
+/*--------------ç§»æ¤æ—¶éœ€è¦ç¼–å†™çš„å‡ ä¸ªåº•å±‚å‡½æ•°--------------*/
 /* Prototypes for disk control functions */
-DSTATUS disk_initialize (BYTE);                       //³õÊ¼»¯´ÅÅÌ£¨Ö»Ö§³Ö´ÅÅÌ0£©
-DSTATUS disk_status (BYTE);                           //·µ»Ø´ÅÅÌ×´Ì¬
-DRESULT disk_read (BYTE, BYTE *, DWORD, BYTE);        //¶Á´ÅÅÌÉÈÇø
-DRESULT disk_ioctl (BYTE, BYTE, void *);              //´ÅÅÌ¿ØÖÆ
-DWORD   get_fattime (void);                           //»ñÈ¡µ±Ç°Ê±¼ä
+DSTATUS disk_initialize (BYTE);                       //åˆå§‹åŒ–ç£ç›˜ï¼ˆåªæ”¯æŒç£ç›˜0ï¼‰
+DSTATUS disk_status (BYTE);                           //è¿”å›ç£ç›˜çŠ¶æ€
+DRESULT disk_read (BYTE, BYTE *, DWORD, BYTE);        //è¯»ç£ç›˜æ‰‡åŒº
+DRESULT disk_ioctl (BYTE, BYTE, void *);              //ç£ç›˜æ§åˆ¶
+DWORD   get_fattime (void);                           //è·å–å½“å‰æ—¶é—´
 
 #if	_READONLY == 0
-DRESULT disk_write (BYTE, const BYTE *, DWORD, BYTE); //Ğ´´ÅÅÌÉÈÇø
+DRESULT disk_write (BYTE, const BYTE *, DWORD, BYTE); //å†™ç£ç›˜æ‰‡åŒº
 #endif
 
 

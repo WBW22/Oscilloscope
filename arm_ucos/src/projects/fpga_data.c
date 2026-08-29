@@ -32,18 +32,18 @@ void write_data(uint8 data)
 }
 
 
-	/*¹ØÓÚcommand£¬
-	  0Î» 1£º²Ëµ¥ÏÔÊ¾¼ÆÊýÇåÁã£¬0:²Ëµ¥ÏÔÊ¾¼ÆÊý²»ÇåÁã
-	  1Î» 1£ºÏÂÀ­²Ëµ¥ÏÔÊ¾ 0£º²»ÏÔÊ¾¡£
-	  2~4Î»ÖÃ£º¹àÈë²¨ÐÎÊý¾Ý(010)£¬¹àÈëÖ÷²Ëµ¥Êý¾Ý(000)£¬¹àÈëÏÂÀ­²Ëµ¥Êý¾Ý(001),¹àÈëDDSÊý¾Ý(011)£¬¹àÈëµçÑ¹ÆµÂÊÊý¾Ý¡£
-          5~7Î» £ºÔÝ±£Áô£¨ÆäËûÇøÓò¼ÆÊýÇå³ý£©
+	/*å…³äºŽcommandï¼Œ
+	  0ä½ 1ï¼šèœå•æ˜¾ç¤ºè®¡æ•°æ¸…é›¶ï¼Œ0:èœå•æ˜¾ç¤ºè®¡æ•°ä¸æ¸…é›¶
+	  1ä½ 1ï¼šä¸‹æ‹‰èœå•æ˜¾ç¤º 0ï¼šä¸æ˜¾ç¤ºã€‚
+	  2~4ä½ç½®ï¼šçŒå…¥æ³¢å½¢æ•°æ®(010)ï¼ŒçŒå…¥ä¸»èœå•æ•°æ®(000)ï¼ŒçŒå…¥ä¸‹æ‹‰èœå•æ•°æ®(001),çŒå…¥DDSæ•°æ®(011)ï¼ŒçŒå…¥ç”µåŽ‹é¢‘çŽ‡æ•°æ®ã€‚
+          5~7ä½ ï¼šæš‚ä¿ç•™ï¼ˆå…¶ä»–åŒºåŸŸè®¡æ•°æ¸…é™¤ï¼‰
 	  */
 void show_menu(void)
 {
     uint32 i,j;
     
     LCD_Command = (menu_p->state)?(0x80+clr_menu_cnt):clr_menu_cnt;
-    write_command(LCD_Command);//Çå³ýcnt
+    write_command(LCD_Command);//æ¸…é™¤cnt
     
     LCD_Command = (menu_p->state)?(0x80+write_menu_ram):write_menu_ram;
     write_command(LCD_Command);
@@ -56,7 +56,7 @@ void show_menu(void)
         else
             write_data(0x00);
             
-        write_data(char_xian[(i<<1)]); //ÏÔÊ¾Ä£Ê½
+        write_data(char_xian[(i<<1)]); //æ˜¾ç¤ºæ¨¡å¼
         write_data(char_xian[(i<<1)|0x01]);       
         write_data(char_shi1[(i<<1)]);
         write_data(char_shi1[(i<<1)|0x01]);    
@@ -70,7 +70,7 @@ void show_menu(void)
         else
             write_data(0x00);
             
-        write_data(char_chu[(i<<1)]); //´¥·¢ÉèÖÃ
+        write_data(char_chu[(i<<1)]); //è§¦å‘è®¾ç½®
         write_data(char_chu[(i<<1)|0x01]);
         write_data(char_fa[(i<<1)]);
         write_data(char_fa[(i<<1)|0x01]);
@@ -84,7 +84,7 @@ void show_menu(void)
         else
             write_data(0x00);
                     
-        write_data(char_k[i]); //kalmanËã·¨
+        write_data(char_k[i]); //kalmanç®—æ³•
         write_data(char_a[i]);
         write_data(char_l[i]);
         write_data(char_m[i]);
@@ -100,7 +100,7 @@ void show_menu(void)
         else
             write_data(0x00);
                     
-        write_data(char_lv2[(i<<1)]); //ÂË²¨ÉèÖÃ
+        write_data(char_lv2[(i<<1)]); //æ»¤æ³¢è®¾ç½®
         write_data(char_lv2[(i<<1)|0x01]);
         write_data(char_bo[(i<<1)]);
         write_data(char_bo[(i<<1)|0x01]);            
@@ -114,7 +114,7 @@ void show_menu(void)
         else
             write_data(0x00);
                     
-        write_data(char_chu[(i<<1)]); //´¥·¢Ëø¶¨
+        write_data(char_chu[(i<<1)]); //è§¦å‘é”å®š
         write_data(char_chu[(i<<1)|0x01]);
         write_data(char_fa[(i<<1)]);
         write_data(char_fa[(i<<1)|0x01]);
@@ -128,7 +128,7 @@ void show_menu(void)
         else
             write_data(0x00);
             
-        write_data(char_d[i]); //dds²¨ÐÎÉèÖÃ
+        write_data(char_d[i]); //ddsæ³¢å½¢è®¾ç½®
         write_data(char_d[i]);
         write_data(char_s[i]);
         write_data(char_bo[(i<<1)]);
@@ -156,7 +156,7 @@ void show_menu(void)
                 else
                     write_data(0x00);
                 
-                write_data(char_shi1[(i<<1)]);  //Ê¾²¨Æ÷Ä£Ê½
+                write_data(char_shi1[(i<<1)]);  //ç¤ºæ³¢å™¨æ¨¡å¼
                 write_data(char_shi1[(i<<1)|0x01]);   
                 write_data(char_bo[(i<<1)]);
                 write_data(char_bo[(i<<1)|0x01]);    
@@ -173,7 +173,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_pin[(i<<1)]);//ÆµÆ×Ä£Ê½
+                write_data(char_pin[(i<<1)]);//é¢‘è°±æ¨¡å¼
                 write_data(char_pin[(i<<1)|0x01]);   
                 write_data(char_pu[(i<<1)]);
                 write_data(char_pu[(i<<1)|0x01]);    
@@ -191,7 +191,7 @@ void show_menu(void)
                 else
                     write_data(0x00);
                 
-                write_data(char_shang[(i<<1)]);  //ÉÏÉýÑØ´¥·¢
+                write_data(char_shang[(i<<1)]);  //ä¸Šå‡æ²¿è§¦å‘
                 write_data(char_shang[(i<<1)|0x01]);   
                 write_data(char_shen[(i<<1)]);
                 write_data(char_shen[(i<<1)|0x01]);    
@@ -208,7 +208,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_xia[(i<<1)]);  //ÏÂ½µÑØ´¥·¢
+                write_data(char_xia[(i<<1)]);  //ä¸‹é™æ²¿è§¦å‘
                 write_data(char_xia[(i<<1)|0x01]);   
                 write_data(char_jiang[(i<<1)]);
                 write_data(char_jiang[(i<<1)|0x01]);    
@@ -225,7 +225,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_tiao[(i<<1)]);  //Ìø±äÑØ´¥·¢
+                write_data(char_tiao[(i<<1)]);  //è·³å˜æ²¿è§¦å‘
                 write_data(char_tiao[(i<<1)|0x01]);   
                 write_data(char_bian[(i<<1)]);
                 write_data(char_bian[(i<<1)|0x01]);    
@@ -245,7 +245,7 @@ void show_menu(void)
                 else
                     write_data(0x00);
                 
-                write_data(char_guan[(i<<1)]);    //¹Ø±ÕkalmanÂË²¨
+                write_data(char_guan[(i<<1)]);    //å…³é—­kalmanæ»¤æ³¢
                 write_data(char_guan[(i<<1)|0x01]); 
                 write_data(char_bi[(i<<1)]);
                 write_data(char_bi[(i<<1)|0x01]);                    
@@ -265,7 +265,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_kai[(i<<1)]);    //¿ªÆôkalmanÂË²¨
+                write_data(char_kai[(i<<1)]);    //å¼€å¯kalmanæ»¤æ³¢
                 write_data(char_kai[(i<<1)|0x01]);   
                 write_data(char_qi2[(i<<1)]);
                 write_data(char_qi2[(i<<1)|0x01]);               
@@ -289,7 +289,7 @@ void show_menu(void)
                 else
                     write_data(0x00);
                 
-                write_data(char_guan[(i<<1)]);    //¹Ø±ÕÂË²¨
+                write_data(char_guan[(i<<1)]);    //å…³é—­æ»¤æ³¢
                 write_data(char_guan[(i<<1)|0x01]); 
                 write_data(char_bi[(i<<1)]);
                 write_data(char_bi[(i<<1)|0x01]);                    
@@ -308,7 +308,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_kai[(i<<1)]);    //¿ªÆô¸ßÍ¨ÂË²¨
+                write_data(char_kai[(i<<1)]);    //å¼€å¯é«˜é€šæ»¤æ³¢
                 write_data(char_kai[(i<<1)|0x01]); 
                 write_data(char_qi2[(i<<1)]);
                 write_data(char_qi2[(i<<1)|0x01]);                    
@@ -327,7 +327,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_kai[(i<<1)]);    //¿ªÆôµÍÍ¨ÂË²¨
+                write_data(char_kai[(i<<1)]);    //å¼€å¯ä½Žé€šæ»¤æ³¢
                 write_data(char_kai[(i<<1)|0x01]); 
                 write_data(char_qi2[(i<<1)]);
                 write_data(char_qi2[(i<<1)|0x01]);                    
@@ -350,7 +350,7 @@ void show_menu(void)
                     write_data(char_select[i]);
                 else
                     write_data(0x00);
-                write_data(char_jie[(i<<1)]);//½âËøÏÔÊ¾
+                write_data(char_jie[(i<<1)]);//è§£é”æ˜¾ç¤º
                 write_data(char_jie[(i<<1)|0x01]);                 
                 write_data(char_suo[(i<<1)]);
                 write_data(char_suo[(i<<1)|0x01]);              
@@ -369,7 +369,7 @@ void show_menu(void)
                 else
                     write_data(0x00);
                 
-                write_data(char_suo[(i<<1)]);//Ëø¶¨´¥·¢
+                write_data(char_suo[(i<<1)]);//é”å®šè§¦å‘
                 write_data(char_suo[(i<<1)|0x01]);
                 write_data(char_ding[(i<<1)]);
                 write_data(char_ding[(i<<1)|0x01]);               
@@ -388,7 +388,7 @@ void show_menu(void)
                 else
                     write_data(0x00);
                 
-                write_data(char_fang[(i<<1)]);  //·½²¨
+                write_data(char_fang[(i<<1)]);  //æ–¹æ³¢
                 write_data(char_fang[(i<<1)|0x01]);   
                 write_data(char_bo[(i<<1)]);
                 write_data(char_bo[(i<<1)|0x01]);    
@@ -399,7 +399,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_zheng[(i<<1)]);  //ÕýÏÒ²¨
+                write_data(char_zheng[(i<<1)]);  //æ­£å¼¦æ³¢
                 write_data(char_zheng[(i<<1)|0x01]);   
                 write_data(char_xian2[(i<<1)]);
                 write_data(char_xian2[(i<<1)|0x01]);    
@@ -412,7 +412,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_jia[(i<<1)]); //+Ëæ»úÔëÉù
+                write_data(char_jia[(i<<1)]); //+éšæœºå™ªå£°
                 write_data(char_jia[(i<<1)|0x01]);   
                 write_data(char_sui[(i<<1)]); 
                 write_data(char_sui[(i<<1)|0x01]);   
@@ -429,7 +429,7 @@ void show_menu(void)
                     write_data(char_select[i]); 
                 else
                     write_data(0x00);
-                write_data(char_he[(i<<1)]);  //ºÏ³É²¨
+                write_data(char_he[(i<<1)]);  //åˆæˆæ³¢
                 write_data(char_he[(i<<1)|0x01]);   
                 write_data(char_cheng[(i<<1)]);  
                 write_data(char_cheng[(i<<1)|0x01]);   
@@ -570,7 +570,7 @@ void show_para(uint8 * ParaData)
     uint8 tem1,tem2,tem3;
     
     LCD_Command = (menu_p->state)?(0x80+clr_para_add):clr_para_add;
-    write_command(LCD_Command);//Çå³ýcnt
+    write_command(LCD_Command);//æ¸…é™¤cnt
     
     LCD_Command = (menu_p->state)?(0x80+para_ram):para_ram;
     write_command(LCD_Command);

@@ -2,14 +2,14 @@
 #include "bsp.h"
 
 
-//°´¼üÖÐ¶Ï
+//æŒ‰é”®ä¸­æ–­
 void PORTD_IRQHandler(void)
 {
   
-    if(PORTD_ISFR & (1<<8))             //PTd8´¥·¢ÖÐ¶Ï
+    if(PORTD_ISFR & (1<<8))             //PTd8è§¦å‘ä¸­æ–­
     {
         OSFlagPost(KeyFlag,(OS_FLAGS)0x01,OS_FLAG_SET,NULL);
-        PORTD_ISFR  |= (1<<8);          //Ð´1ÇåÖÐ¶Ï±êÖ¾Î» 
+        PORTD_ISFR  |= (1<<8);          //å†™1æ¸…ä¸­æ–­æ ‡å¿—ä½ 
       
     }     
     else if(PORTD_ISFR & (1<<10))             
@@ -37,7 +37,7 @@ void PIT0_IRQHandler(void)
 {
     OSFlagPost(Data_Process,(OS_FLAGS)0x01,OS_FLAG_SET,NULL);
     
-    PIT_TFLG0 |= PIT_TFLG_TIF_MASK;   //ÇåÖÐ¶Ï±êÖ¾
+    PIT_TFLG0 |= PIT_TFLG_TIF_MASK;   //æ¸…ä¸­æ–­æ ‡å¿—
     PIT_MCR = 0;     
 }
 

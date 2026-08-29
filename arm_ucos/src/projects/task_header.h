@@ -4,12 +4,12 @@
 
 #include "common_header.h"
 
-//¶¨ÒåÓëfpga½»»¥ÃüÁî
-#define clr_menu_cnt         0x00 //Çå³ıÏÔÊ¾RAM¼ÆÊı
-#define write_menu_ram       0x02 //²Ëµ¥RAMÇø
+//å®šä¹‰ä¸fpgaäº¤äº’å‘½ä»¤
+#define clr_menu_cnt         0x00 //æ¸…é™¤æ˜¾ç¤ºRAMè®¡æ•°
+#define write_menu_ram       0x02 //èœå•RAMåŒº
 #define write_dds_ram        0x03
 #define write_data_command   0x01
-#define clr_data_cnt         0x04 //Çå³ı²¨ĞÎÊı¾İ¼ÆÊı
+#define clr_data_cnt         0x04 //æ¸…é™¤æ³¢å½¢æ•°æ®è®¡æ•°
 #define clr_dds_add          0x05
 #define clr_para_add         0x06
 #define para_ram             0x07
@@ -17,24 +17,24 @@
 #define FFT_CNT              256
 #define FFT_LEN              8
 
-#define Mutex_prio             12 //»¥³âĞÅºÅÁ¿ Ö÷ÒªÊÇ·ÀÖ¹ÓÅÏÈ¼¶·´×ª
+#define Mutex_prio             12 //äº’æ–¥ä¿¡å·é‡ ä¸»è¦æ˜¯é˜²æ­¢ä¼˜å…ˆçº§åè½¬
 
 #define data_process_prio       13  
-#define data_process_size       8192 //·ÖÅä¶ÑÕ»
+#define data_process_size       8192 //åˆ†é…å †æ ˆ
 
-//key_taskÎªÏìÓ¦°´¼üÖĞ¶Ï£¬ÓÅÏÈ¼¶»¹ÊÇ¸ßµã±È½ÏºÃ£¨·ñÔòÈİÒ×±»Êı¾İ´¦Àí²¿·Ö´ò¶ÏµÃ²»µ½ÏìÓ¦£©
+//key_taskä¸ºå“åº”æŒ‰é”®ä¸­æ–­ï¼Œä¼˜å…ˆçº§è¿˜æ˜¯é«˜ç‚¹æ¯”è¾ƒå¥½ï¼ˆå¦åˆ™å®¹æ˜“è¢«æ•°æ®å¤„ç†éƒ¨åˆ†æ‰“æ–­å¾—ä¸åˆ°å“åº”ï¼‰
 #define Key_task_prio          11
-#define Key_task_size          2000 //·ÖÅä¶ÑÕ»
+#define Key_task_size          2000 //åˆ†é…å †æ ˆ
 
 
 #define Init_task_prio         10
 #define Init_task_size         64 
 
-//µ÷ÊÔÓÃ
+//è°ƒè¯•ç”¨
 #define uart4_task_prio         25
 #define uart4_task_size         64 
 
-//²Ëµ¥ÈÎÎñµÄÊµÊ±ĞÔÒªÇóµÍ£¬Êı¾İÁ¿´ó¡£ÓÅÏÈ¼¶Òª×îµÍ¡£
+//èœå•ä»»åŠ¡çš„å®æ—¶æ€§è¦æ±‚ä½ï¼Œæ•°æ®é‡å¤§ã€‚ä¼˜å…ˆçº§è¦æœ€ä½ã€‚
 #define menu_task_prio         20
 #define menu_task_size         1024
 
@@ -60,11 +60,11 @@
 
 struct menu
 {
-    uint8 state;    //0£º²»ÏÔÊ¾ 1:Õ¹¿ª   0£º²»Õ¹¿ª
-    uint8 value;   //ÉèÖÃµÄÖµ
-    uint8 cursor;  //ÏÂÀ­¹â±ê¸üËæµÄÖµ
-    uint8 value_num; //ÖµµÄÊıÁ¿
-    uint8 menu_num; //²Ëµ¥Î»ÖÃ
+    uint8 state;    //0ï¼šä¸æ˜¾ç¤º 1:å±•å¼€   0ï¼šä¸å±•å¼€
+    uint8 value;   //è®¾ç½®çš„å€¼
+    uint8 cursor;  //ä¸‹æ‹‰å…‰æ ‡æ›´éšçš„å€¼
+    uint8 value_num; //å€¼çš„æ•°é‡
+    uint8 menu_num; //èœå•ä½ç½®
     
     struct menu * next_menu; 
     struct menu * last_menu;
